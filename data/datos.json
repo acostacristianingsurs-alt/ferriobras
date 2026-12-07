@@ -9,7 +9,7 @@
     "whatsapp": "",
     "email": "ferriobras.srl@hotmail.com",
     "instagram": "",
-    "horarios": "Lunes a viernes: 8 a 12:30 y 15 a 19 hs (ejemplo, editalo)\nSábados: 9 a 13 hs (ejemplo, editalo)",
+    "horarios": "Lunes a viernes: 09 a 19 hs\nSábados: 09 a 13 hs",
     "rubros": [
       "Herramientas manuales",
       "Herramientas eléctricas",
@@ -124,6 +124,5 @@
       "visible": true
     }
   ],
-  "actualizado": "2026-12-07T15:00:00.000Z"
+  "actualizado": "2026-12-07T18:53:24.639Z"
 }
-
