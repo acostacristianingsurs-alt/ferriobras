@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ferriobras SRL · Ferretería en Comodoro Rivadavia</title>
+  <meta name="description" content="Ferriobras SRL: ferretería de barrio, en grande. Herramientas, bulonería, pinturería, electricidad, plomería y más en Comodoro Rivadavia.">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <!-- ===== Barra de administración (solo en modo edición: URL terminada en #admin) ===== -->
+  <div id="barraAdmin" class="barra-admin oculto" role="region" aria-label="Administración">
+    <div class="barra-in">
+      <div class="estado" id="estado" role="status" aria-live="polite">
+        <span class="punto"></span><span id="estadoTexto">Cargando…</span>
+        <small id="tamanoDatos"></small>
+      </div>
+      <div class="barra-acc">
+        <button type="button" class="btn btn-chico btn-claro oculto" id="btnRecargar" data-accion="recargar">Recargar desde el servidor</button>
+        <button type="button" class="btn btn-chico btn-claro" data-accion="editarEmpresa">Datos de la empresa</button>
+        <button type="button" class="btn btn-chico btn-claro" data-accion="nuevoProducto">+ Producto</button>
+        <button type="button" class="btn btn-chico btn-claro oculto" id="btnDescartar" data-accion="descartar">Descartar cambios</button>
+        <button type="button" class="btn btn-chico btn-claro oculto" id="btnOlvidar" data-accion="olvidarToken">Olvidar token</button>
+        <button type="button" class="btn btn-chico btn-git" id="btnGit" data-accion="guardarGit">Guardar (git)</button>
+        <button type="button" class="btn btn-chico btn-claro" data-accion="salirAdmin">Salir</button>
+      </div>
+    </div>
+    <div id="avisoLectura" class="aviso-lectura oculto">
+      Modo lectura: cargá tu token para guardar en git <small>(te lo pide al tocar "Guardar (git)")</small>
+    </div>
+  </div>
+
+  <!-- ===== Encabezado ===== -->
+  <header class="cabecera">
+    <div class="contenedor cabecera-in">
+      <button type="button" class="marca" data-ir="inicio" aria-label="Ir al inicio">
+        <span class="marca-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>
+        </span>
+        <span class="marca-nombre" data-empresa="nombre">Ferriobras SRL</span>
+      </button>
+      <nav class="menu" aria-label="Secciones">
+        <button type="button" data-ir="productos">Productos</button>
+        <button type="button" data-ir="nosotros">Nosotros</button>
+        <button type="button" data-ir="contacto">Contacto</button>
+      </nav>
+      <a class="btn btn-wsp btn-chico oculto" id="wspCabecera" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== Portada ===== -->
+    <section class="portada" id="inicio">
+      <div class="contenedor portada-in">
+        <p class="portada-lugar" id="portadaLugar"></p>
+        <h1 data-empresa="nombre">Ferriobras SRL</h1>
+        <p class="portada-eslogan" data-empresa="eslogan"></p>
+        <div class="portada-acc">
+          <button type="button" class="btn btn-primario" data-ir="productos">Ver productos</button>
+          <a class="btn btn-borde-claro" id="comoLlegar" target="_blank" rel="noopener">Cómo llegar</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Rubros ===== -->
+    <section class="contenedor seccion" aria-labelledby="tRubros">
+      <h2 id="tRubros">Qué vendemos</h2>
+      <div class="rubros" id="rubros"></div>
+    </section>
+
+    <!-- ===== Destacados (se scrollean de costado) ===== -->
+    <section class="seccion seccion-destacados" id="bloqueDestacados" aria-labelledby="tDestacados">
+      <div class="contenedor">
+        <div class="titulo-fila">
+          <h2 id="tDestacados">Destacados</h2>
+          <div class="flechas">
+            <button type="button" class="flecha" data-accion="desplazar" data-dir="-1" aria-label="Anteriores">‹</button>
+            <button type="button" class="flecha" data-accion="desplazar" data-dir="1" aria-label="Siguientes">›</button>
+          </div>
+        </div>
+      </div>
+      <div class="carrusel" id="destacados"></div>
+    </section>
+
+    <!-- ===== Catálogo ===== -->
+    <section class="contenedor seccion" id="productos" aria-labelledby="tProductos">
+      <h2 id="tProductos">Productos</h2>
+      <div class="filtros">
+        <input type="search" id="buscador" placeholder="Buscar producto…" aria-label="Buscar producto">
+        <div class="chips" id="chips"></div>
+      </div>
+      <div class="grilla" id="catalogo"></div>
+    </section>
+
+    <!-- ===== Nosotros ===== -->
+    <section class="seccion seccion-nosotros" id="nosotros" aria-labelledby="tNosotros">
+      <div class="contenedor nosotros-in">
+        <div>
+          <h2 id="tNosotros">Nosotros</h2>
+          <p class="parrafos" data-empresa="descripcion"></p>
+        </div>
+        <div class="tarjeta-horarios">
+          <h3>Horarios</h3>
+          <p class="parrafos" data-empresa="horarios"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Contacto ===== -->
+    <section class="contenedor seccion" id="contacto" aria-labelledby="tContacto">
+      <h2 id="tContacto">Contacto</h2>
+      <div class="contacto-in">
+        <ul class="datos-contacto" id="datosContacto"></ul>
+        <div class="mapa" id="mapa"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie-in">
+      <span>© <span id="anio"></span> <span data-empresa="nombre">Ferriobras SRL</span> · <span id="pieLugar"></span></span>
+      <a href="#admin" class="link-admin">Administrar</a>
+    </div>
+  </footer>
+
+  <!-- Botón flotante de WhatsApp -->
+  <a class="wsp-flotante oculto" id="wspFlotante" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+    <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg>
+  </a>
+
+  <!-- ===== Avisos flotantes ===== -->
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <!-- ===== Diálogo: pregunta genérica ===== -->
+  <dialog id="dlgPregunta">
+    <div class="dlg-cuerpo">
+      <h3 id="pregTitulo"></h3>
+      <div id="pregTexto"></div>
+      <div class="dlg-acc">
+        <button type="button" class="btn btn-borde" id="pregNo">Cancelar</button>
+        <button type="button" class="btn btn-primario" id="pregSi">Aceptar</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ===== Diálogo: producto ===== -->
+  <dialog id="dlgProducto">
+    <form class="dlg-cuerpo" id="formProducto" novalidate>
+      <h3 id="prodTitulo">Producto</h3>
+      <label for="pNombre">Nombre</label>
+      <input id="pNombre" name="nombre" maxlength="80" required>
+      <div class="fila2">
+        <div>
+          <label for="pCategoria">Rubro</label>
+          <select id="pCategoria" name="categoria"></select>
+        </div>
+        <div>
+          <label for="pPrecio">Precio (opcional)</label>
+          <input id="pPrecio" name="precio" type="number" min="0" step="1" inputmode="numeric" placeholder="Vacío = Consultar">
+        </div>
+      </div>
+      <label for="pDescripcion">Descripción</label>
+      <textarea id="pDescripcion" name="descripcion" maxlength="300" rows="3"></textarea>
+      <label>Foto</label>
+      <div class="foto-editor">
+        <div class="foto-previa" id="pFotoPrevia"></div>
+        <div class="foto-botones">
+          <label class="btn btn-borde btn-chico" for="pFoto">Elegir foto</label>
+          <input id="pFoto" type="file" accept="image/*" class="oculto">
+          <button type="button" class="btn btn-borde btn-chico" id="pQuitarFoto">Quitar foto</button>
+          <small>Se achica sola para que cargue rápido.</small>
+        </div>
+      </div>
+      <label class="check"><input type="checkbox" id="pDestacado" name="destacado"> Mostrar en Destacados</label>
+      <label class="check"><input type="checkbox" id="pVisible" name="visible" checked> Visible en la página</label>
+      <p class="dlg-error" id="prodError"></p>
+      <div class="dlg-acc">
+        <button type="button" class="btn btn-borde" data-cerrar>Cancelar</button>
+        <button type="submit" class="btn btn-primario">Guardar en este equipo</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ===== Diálogo: datos de la empresa ===== -->
+  <dialog id="dlgEmpresa">
+    <form class="dlg-cuerpo" id="formEmpresa" novalidate>
+      <h3>Datos de la empresa</h3>
+      <div class="fila2">
+        <div><label for="eNombre">Nombre</label><input id="eNombre" name="nombre" maxlength="60" required></div>
+        <div><label for="eEslogan">Frase de portada</label><input id="eEslogan" name="eslogan" maxlength="100"></div>
+      </div>
+      <label for="eDescripcion">Presentación (sección Nosotros)</label>
+      <textarea id="eDescripcion" name="descripcion" rows="4" maxlength="1200"></textarea>
+      <div class="fila2">
+        <div><label for="eDireccion">Dirección</label><input id="eDireccion" name="direccion" maxlength="100"></div>
+        <div><label for="eCiudad">Ciudad</label><input id="eCiudad" name="ciudad" maxlength="80"></div>
+        <div><label for="eTelefono">Teléfono</label><input id="eTelefono" name="telefono" maxlength="30"></div>
+        <div><label for="eWhatsapp">WhatsApp</label><input id="eWhatsapp" name="whatsapp" maxlength="20" inputmode="numeric" placeholder="Ej.: 5492974123456"></div>
+        <div><label for="eEmail">Email</label><input id="eEmail" name="email" type="email" maxlength="100"></div>
+        <div><label for="eInstagram">Instagram (usuario)</label><input id="eInstagram" name="instagram" maxlength="40" placeholder="Ej.: ferriobras"></div>
+      </div>
+      <small>WhatsApp: código de país 54 + 9 + característica sin 0 + número sin 15.</small>
+      <label for="eHorarios">Horarios (uno por línea)</label>
+      <textarea id="eHorarios" name="horarios" rows="3" maxlength="400"></textarea>
+      <label for="eRubros">Rubros (uno por línea)</label>
+      <textarea id="eRubros" name="rubros" rows="6" maxlength="1200"></textarea>
+      <p class="dlg-error" id="empError"></p>
+      <div class="dlg-acc">
+        <button type="button" class="btn btn-borde" data-cerrar>Cancelar</button>
+        <button type="submit" class="btn btn-primario">Guardar en este equipo</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ===== Diálogo: configuración de GitHub ===== -->
+  <dialog id="dlgConfig">
+    <form class="dlg-cuerpo" id="formConfig" novalidate>
+      <h3>Conexión con GitHub</h3>
+      <p class="dlg-aviso" id="cfgMotivo"></p>
+      <div class="fila2">
+        <div><label for="cUsuario">Usuario de GitHub</label><input id="cUsuario" name="usuario" autocomplete="off" spellcheck="false"></div>
+        <div><label for="cRepo">Repositorio</label><input id="cRepo" name="repo" autocomplete="off" spellcheck="false"></div>
+        <div><label for="cRama">Rama de datos</label><input id="cRama" name="rama" autocomplete="off" spellcheck="false"></div>
+        <div><label for="cRuta">Ruta del archivo</label><input id="cRuta" name="ruta" autocomplete="off" spellcheck="false"></div>
+      </div>
+      <label for="cToken">Token de GitHub</label>
+      <input id="cToken" name="token" type="password" autocomplete="off" spellcheck="false">
+      <small id="cTokenAyuda">Se guarda solo en este navegador. Dejalo vacío para mantener el actual.</small>
+      <p class="dlg-error" id="cfgError"></p>
+      <div class="dlg-acc">
+        <button type="button" class="btn btn-borde oculto" id="cfgOlvidar">Olvidar token</button>
+        <button type="button" class="btn btn-borde" data-cerrar>Cancelar</button>
+        <button type="submit" class="btn btn-primario" id="cfgGuardar">Guardar y subir</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Orden de carga: almacenamiento local → API de GitHub → fotos → aplicación -->
+  <script src="js/almacen.js"></script>
+  <script src="js/github.js"></script>
+  <script src="js/imagenes.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
