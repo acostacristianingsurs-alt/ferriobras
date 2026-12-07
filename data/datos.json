@@ -1,1 +1,129 @@
+{
+  "empresa": {
+    "nombre": "Ferriobras SRL",
+    "eslogan": "Tu ferretería de barrio, en grande.",
+    "descripcion": "Somos una ferretería de barrio con espíritu de corralón: atención cercana, asesoramiento de verdad y un surtido grande para la casa, la obra y el taller.\n\nEstamos en Comodoro Rivadavia y trabajamos todos los días con vecinos, profesionales y empresas de la zona.",
+    "direccion": "Tehuelches 227",
+    "ciudad": "Comodoro Rivadavia, Chubut",
+    "telefono": "",
+    "whatsapp": "",
+    "email": "ferriobras.srl@hotmail.com",
+    "instagram": "",
+    "horarios": "Lunes a viernes: 8 a 12:30 y 15 a 19 hs (ejemplo, editalo)\nSábados: 9 a 13 hs (ejemplo, editalo)",
+    "rubros": [
+      "Herramientas manuales",
+      "Herramientas eléctricas",
+      "Bulonería y fijaciones",
+      "Pinturería",
+      "Electricidad",
+      "Plomería y gas",
+      "Construcción",
+      "Jardín",
+      "Seguridad industrial"
+    ]
+  },
+  "productos": [
+    {
+      "id": "p-0001",
+      "nombre": "Taladro percutor 13 mm 750 W",
+      "categoria": "Herramientas eléctricas",
+      "descripcion": "Ideal para hormigón, madera y metal. Velocidad variable y reversa.",
+      "precio": null,
+      "foto": "",
+      "destacado": true,
+      "visible": true
+    },
+    {
+      "id": "p-0002",
+      "nombre": "Amoladora angular 115 mm",
+      "categoria": "Herramientas eléctricas",
+      "descripcion": "Para corte y desbaste. Incluye mango lateral y llave.",
+      "precio": null,
+      "foto": "",
+      "destacado": true,
+      "visible": true
+    },
+    {
+      "id": "p-0003",
+      "nombre": "Juego de llaves combinadas x 12",
+      "categoria": "Herramientas manuales",
+      "descripcion": "Medidas de 8 a 22 mm, acero cromo vanadio.",
+      "precio": null,
+      "foto": "",
+      "destacado": false,
+      "visible": true
+    },
+    {
+      "id": "p-0004",
+      "nombre": "Tornillos autoperforantes (caja x 100)",
+      "categoria": "Bulonería y fijaciones",
+      "descripcion": "Punta mecha para chapa y perfiles. Varias medidas.",
+      "precio": null,
+      "foto": "",
+      "destacado": false,
+      "visible": true
+    },
+    {
+      "id": "p-0005",
+      "nombre": "Látex interior blanco 20 L",
+      "categoria": "Pinturería",
+      "descripcion": "Lavable, mate, alto rendimiento. Consultá por colores a pedido.",
+      "precio": null,
+      "foto": "",
+      "destacado": true,
+      "visible": true
+    },
+    {
+      "id": "p-0006",
+      "nombre": "Cable unipolar 2,5 mm² (rollo 100 m)",
+      "categoria": "Electricidad",
+      "descripcion": "Normalizado IRAM. Colores disponibles.",
+      "precio": null,
+      "foto": "",
+      "destacado": false,
+      "visible": true
+    },
+    {
+      "id": "p-0007",
+      "nombre": "Llave de paso esférica 1/2\"",
+      "categoria": "Plomería y gas",
+      "descripcion": "Cuerpo de bronce, manija de aluminio.",
+      "precio": null,
+      "foto": "",
+      "destacado": false,
+      "visible": true
+    },
+    {
+      "id": "p-0008",
+      "nombre": "Cemento portland 50 kg",
+      "categoria": "Construcción",
+      "descripcion": "Para todo tipo de obra. Consultá por cantidad.",
+      "precio": null,
+      "foto": "",
+      "destacado": false,
+      "visible": true
+    },
+    {
+      "id": "p-0009",
+      "nombre": "Manguera reforzada 1/2\" x 25 m",
+      "categoria": "Jardín",
+      "descripcion": "Antitorsión, con acoples incluidos.",
+      "precio": null,
+      "foto": "",
+      "destacado": false,
+      "visible": true
+    },
+    {
+      "id": "p-0010",
+      "nombre": "Botines de seguridad con puntera",
+      "categoria": "Seguridad industrial",
+      "descripcion": "Puntera de acero, suela antideslizante. Talles 38 al 46.",
+      "precio": null,
+      "foto": "",
+      "destacado": true,
+      "visible": true
+    }
+  ],
+  "actualizado": "2026-12-07T15:00:00.000Z"
+}
 
